@@ -1,0 +1,16 @@
+import { MapView } from "@roleparty-table-display/map-view.slint";
+
+export component TableWindow inherits Window {
+    in property <image> map;
+
+    preferred-width: 1280px;
+    preferred-height: 720px;
+    background: black;
+
+    MapView {
+        map: root.map;
+        camera-x: root.map.width / 2;
+        camera-y: root.map.height / 2;
+        zoom: root.map.width == 0 ? 1 : Math.min(root.width / (root.map.width * 1px), root.height / (root.map.height * 1px));
+    }
+}
