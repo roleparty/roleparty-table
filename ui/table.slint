@@ -2,6 +2,9 @@ import { MapView } from "@roleparty-ui/map-view.slint";
 
 export component TableWindow inherits Window {
     in property <image> map;
+    in property <float> camera-x: root.map.width / 2;
+    in property <float> camera-y: root.map.height / 2;
+    in property <float> zoom: root.map.width == 0 ? 1 : Math.min(root.width / (root.map.width * 1px), root.height / (root.map.height * 1px));
 
     preferred-width: 1280px;
     preferred-height: 720px;
@@ -9,8 +12,8 @@ export component TableWindow inherits Window {
 
     MapView {
         map: root.map;
-        camera-x: root.map.width / 2;
-        camera-y: root.map.height / 2;
-        zoom: root.map.width == 0 ? 1 : Math.min(root.width / (root.map.width * 1px), root.height / (root.map.height * 1px));
+        camera-x: root.camera-x;
+        camera-y: root.camera-y;
+        zoom: root.zoom;
     }
 }
