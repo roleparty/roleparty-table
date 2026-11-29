@@ -3644,15 +3644,15 @@ dependencies = [
 name = "roleparty-table"
 version = "0.1.0"
 dependencies = [
- "roleparty-table-display",
+ "roleparty-ui",
  "slint",
  "slint-build",
 ]
 
 [[package]]
-name = "roleparty-table-display"
+name = "roleparty-ui"
 version = "0.1.0"
-source = "git+https://github.com/roleparty/roleparty-table-display?tag=v0.1.0#8a166b5a3f41f67a11bf522338e6162f45dcff8d"
+source = "git+https://github.com/roleparty/roleparty-ui?tag=v0.1.0#46af7cae65b621b80669b280172fb523a2e6f038"
 
 [[package]]
 name = "rowan"
