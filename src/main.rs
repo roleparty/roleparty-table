@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let module = load_map_module(&window);
     let runtime = tokio::runtime::Runtime::new()?;
-    serve_cameras(&runtime, module)?;
+    let _advertisement = serve_cameras(&runtime, module)?;
 
     window.run()?;
     Ok(())
