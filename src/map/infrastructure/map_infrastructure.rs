@@ -7,7 +7,7 @@ use roleparty_contract_screen_table::{PORT, PROTOCOL};
 use slint::ComponentHandle;
 use tokio::runtime::Runtime;
 
-use super::adapter::primary::listen_for_cameras;
+use super::adapter::primary::listen_to_screens;
 use super::adapter::secondary::InfrastructuredMapDisplay;
 use crate::TableWindow;
 use crate::map::domain::MapModule;
@@ -16,9 +16,9 @@ pub fn load_map_module(window: &TableWindow) -> Arc<MapModule> {
     Arc::new(MapModule::new(Arc::new(InfrastructuredMapDisplay { window: window.as_weak() })))
 }
 
-pub fn serve_cameras(runtime: &Runtime, module: Arc<MapModule>, identity: &Identity) -> Result<(), Box<dyn Error>> {
+pub fn serve_screens(runtime: &Runtime, module: Arc<MapModule>, identity: &Identity) -> Result<(), Box<dyn Error>> {
     let _runtime = runtime.enter();
     let server = Server::bind(SocketAddr::from((Ipv4Addr::UNSPECIFIED, PORT)), identity, PROTOCOL)?;
-    runtime.spawn(listen_for_cameras(server, module.follow_camera.clone()));
+    runtime.spawn(listen_to_screens(server, module.follow_camera.clone(), module.show_map.clone()));
     Ok(())
 }

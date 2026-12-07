@@ -19,6 +19,7 @@ mod tests {
     use std::sync::Mutex;
 
     use super::*;
+    use crate::map::domain::model::Map;
 
     #[derive(Default)]
     struct RecordingDisplay {
@@ -29,6 +30,8 @@ mod tests {
         fn show_camera(&self, camera: Camera) {
             self.cameras.lock().unwrap().push(camera);
         }
+
+        fn show_map(&self, _: Map) {}
     }
 
     #[test]
